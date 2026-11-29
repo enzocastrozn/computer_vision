@@ -77,17 +77,29 @@ Con las particiones por conductor y las semillas (BT1a) y las gráficas (BT1b), 
 
 ```bash
 uv sync
-uv run python scripts/download_data.py                 # modelo de la cara (~4 MB)
-uv run python scripts/demo_webcam.py                   # demo: EAR, giro de la cabeza y alertas
-uv run python scripts/demo_dmd.py data/dmd/gA/1/s2     # la misma demo sobre el DMD, con sus etiquetas
-uv run python scripts/figuras_dataset.py statefarm     # imágenes para las diapositivas
-uv run python scripts/figuras_dataset.py mrl
+uv run python scripts/comun/download_data.py                 # modelo de la cara (~4 MB)
+uv run python scripts/mediapipe/demo_webcam.py                   # demo: EAR, giro de la cabeza y alertas
+uv run python scripts/mediapipe/demo_dmd.py data/dmd/gA/1/s2     # la misma demo sobre el DMD, con sus etiquetas
+uv run python scripts/dino/dino_statefarm.py                # parte 1: entrena DINOv2 + SVM (~15 min la 1.ª vez)
+uv run python scripts/dino/demo_actividad.py                # parte 1: el modelo con la webcam
+uv run python scripts/dino/demo_actividad.py --video nombre_video.mp4 # Ejecutar modelo con video grabado
+uv run python scripts/dino/video_conductor.py --conductor p024  # extra: vídeo con las fotos de un conductor de test
+uv run python scripts/comun/figuras_dataset.py statefarm     # imágenes para las diapositivas
+uv run python scripts/comun/figuras_dataset.py mrl
 ```
 
 Los datasets (State Farm, MRL Eye y DMD) se descargan a mano en `data/`: ver [INSTALL.txt](INSTALL.txt).
 
 En la demo: `c` toma la pose actual como "mirando a la carretera" y `q` sale. El deslizador
 cambia el umbral del EAR.
+
+En la demo de actividad: las teclas `0`-`9` marcan la acción real (para medir el acierto) y `q`
+sale. Cada prueba deja un CSV en `results/pruebas/`. La webcam tiene que estar a la derecha del
+conductor, como en State Farm: si sale "FUERA DE LO APRENDIDO", la imagen no se parece a las de
+entrenamiento y la predicción no vale. Para ver el modelo funcionando sin coche, `video_conductor.py`
+monta un vídeo con las fotos de un conductor de test en `data/videos/crudos/`, y la demo guarda
+cada vídeo que procesa en `data/videos/procesados/`, con el mismo nombre. El entrenamiento está explicado paso a paso en
+[notebooks/01_dino_statefarm.ipynb](notebooks/01_dino_statefarm.ipynb).
 
 ## Entorno (uv)
 

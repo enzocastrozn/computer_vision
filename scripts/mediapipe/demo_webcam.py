@@ -1,8 +1,8 @@
 """Demo inicial para la exposición: ojos (EAR) y giro de la cabeza con MediaPipe.
 
-    uv run python scripts/download_data.py                 # una vez: descarga el modelo
-    uv run python scripts/demo_webcam.py                   # webcam
-    uv run python scripts/demo_webcam.py --video clip.mp4 --guardar results/demo.mp4
+    uv run python scripts/comun/download_data.py                 # una vez: descarga el modelo
+    uv run python scripts/mediapipe/demo_webcam.py                   # webcam
+    uv run python scripts/mediapipe/demo_webcam.py --video clip.mp4 --guardar results/demo.mp4
 
 Teclas: c = tomar la pose actual como "mirando a la carretera", q o Esc = salir.
 El deslizador cambia el umbral del EAR por debajo del cual el ojo cuenta como cerrado.
@@ -17,7 +17,7 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # scripts/<carpeta>/ -> raíz del proyecto
 VENTANA = "Monitor del conductor"
 
 # Puntos de MediaPipe de cada ojo, en el orden del EAR (Soukupova y Cech, 2016):
@@ -71,7 +71,7 @@ def main():
     args = ap.parse_args()
 
     if not Path(args.modelo).exists():
-        raise SystemExit("Falta el modelo: uv run python scripts/download_data.py")
+        raise SystemExit("Falta el modelo: uv run python scripts/comun/download_data.py")
     cap = cv2.VideoCapture(args.video if args.video else args.camara)
     if not cap.isOpened():
         raise SystemExit("No se pudo abrir la cámara o el vídeo")

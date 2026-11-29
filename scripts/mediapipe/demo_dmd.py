@@ -1,8 +1,8 @@
 """Demo con dos cámaras sobre una sesión del DMD: la cara analizada y las etiquetas del dataset.
 
-    uv run python scripts/demo_dmd.py data/dmd/gA/1/s2
-    uv run python scripts/demo_dmd.py data/dmd/gA/1/s2 --inicio 60 --fin 90 --guardar demo_dmd.mp4
-    uv run python scripts/demo_dmd.py data/dmd/gA/1/s2 --sin-ventana    # solo la comparación final
+    uv run python scripts/mediapipe/demo_dmd.py data/dmd/gA/1/s2
+    uv run python scripts/mediapipe/demo_dmd.py data/dmd/gA/1/s2 --inicio 60 --fin 90 --guardar demo_dmd.mp4
+    uv run python scripts/mediapipe/demo_dmd.py data/dmd/gA/1/s2 --sin-ventana    # solo la comparación final
 
 Usa el vídeo mosaico del DMD, que ya trae las tres cámaras sincronizadas y tiene un fotograma por
 cada fotograma anotado: arriba a la izquierda las manos, abajo a la izquierda la cara y abajo a la

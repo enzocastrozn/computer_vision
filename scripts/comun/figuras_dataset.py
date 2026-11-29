@@ -1,7 +1,7 @@
 """Imágenes de los datasets para las diapositivas.
 
-    uv run python scripts/figuras_dataset.py statefarm   # una imagen de cada una de las 10 clases
-    uv run python scripts/figuras_dataset.py mrl         # ojos abiertos y cerrados
+    uv run python scripts/comun/figuras_dataset.py statefarm   # una imagen de cada una de las 10 clases
+    uv run python scripts/comun/figuras_dataset.py mrl         # ojos abiertos y cerrados
 
 Se guardan en results/figuras/, que sí se sube al repositorio (las usa la presentación).
 """
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # scripts/<carpeta>/ -> raíz del proyecto
 SALIDA = ROOT / "results" / "figuras"
 
 CLASES = {

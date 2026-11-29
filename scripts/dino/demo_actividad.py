@@ -1,14 +1,19 @@
 """Demo de la parte 1 (manos / actividad): el SVM entrenado sobre DINOv2 aplicado a la webcam.
 
-    uv run python scripts/demo_actividad.py                    # webcam
-    uv run python scripts/demo_actividad.py --video clip.mp4   # un vídeo grabado
-    uv run python scripts/demo_actividad.py --video clip.mp4 --guardar actividad.mp4
+    uv run python scripts/dino/demo_actividad.py                    # webcam
+    uv run python scripts/dino/demo_actividad.py --video clip.mp4   # un vídeo: guarda data/videos/procesados/clip.mp4
+    uv run python scripts/dino/demo_actividad.py --guardar actividad.mp4   # webcam, guardando el vídeo anotado
 
-Necesita el modelo que guarda scripts/dino_statefarm.py (data/models/svm_statefarm_dinov2_small.joblib).
+Necesita el modelo que guarda scripts/dino/dino_statefarm.py (data/models/svm_statefarm_dinov2_small.joblib).
 
 Cada fotograma pasa por el mismo preprocesado que en el entrenamiento (recorte a 4:3, 224x168,
 normalización de ImageNet), DINOv2 da el token CLS y el SVM puntúa las 10 clases. Para que la
 etiqueta no salte de un fotograma a otro se promedian las puntuaciones de los últimos fotogramas.
+
+Con --video, el vídeo procesado (con las anotaciones) se guarda en data/videos/procesados/ con el
+mismo nombre que el original (--sin-guardar para no hacerlo). Los crudos de video_conductor.py
+están en data/videos/crudos/. Con la webcam no se guarda nada salvo con
+--guardar, porque sale vuestra cara.
 
 Resultados de cada prueba: results/pruebas/actividad_<fecha>.csv (una fila por fotograma, sin
 imágenes) y un resumen en la terminal al salir. Mientras haces una acción, pulsa su número
@@ -23,6 +28,7 @@ Teclas: 0-9 = marcar la acción real, - = sin marcar, q o Esc = salir.
 
 import argparse
 import csv
+import sys
 import time
 from collections import Counter, deque
 from datetime import datetime
@@ -35,8 +41,9 @@ import torch
 from PIL import Image
 from torchvision import transforms
 
-from demo_webcam import ROOT, texto
-from dino_statefarm import distancia_a_soportes
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mediapipe"))  # scripts/mediapipe/, donde está demo_webcam.py
+from demo_webcam import ROOT, texto  # noqa: E402
+from dino_statefarm import distancia_a_soportes  # noqa: E402  (en esta misma carpeta)
 
 VENTANA = "Monitor del conductor - actividad"
 
@@ -87,16 +94,20 @@ def main():
     ap.add_argument("--modelo", default=str(ROOT / "data" / "models" / "svm_statefarm_dinov2_small.joblib"))
     ap.add_argument("--suavizado", type=int, default=10, help="fotogramas que se promedian")
     ap.add_argument("--guardar", help="guardar el vídeo con las anotaciones (.mp4; no lo subáis si sale vuestra cara)")
+    ap.add_argument("--sin-guardar", action="store_true", help="con --video, no guardar el vídeo procesado")
     ap.add_argument("--sin-ventana", action="store_true", help="procesar sin mostrar nada (con --video)")
     args = ap.parse_args()
+    if args.video and not args.guardar and not args.sin_guardar:
+        # Crudos y procesados en carpetas distintas, mismo nombre: .../x.mp4 -> data/videos/procesados/x.mp4
+        args.guardar = str(ROOT / "data" / "videos" / "procesados" / f"{Path(args.video).stem}.mp4")
 
     if not Path(args.modelo).exists():
-        raise SystemExit("Falta el modelo: uv run python scripts/dino_statefarm.py")
+        raise SystemExit("Falta el modelo: uv run python scripts/dino/dino_statefarm.py")
     guardado = joblib.load(args.modelo)
     svm, clases = guardado["svm"], guardado["clases"]
     limite = guardado.get("distancia_max")  # por encima: imagen fuera de lo aprendido
     if limite is None:
-        print("Aviso: modelo sin límite de distancia; reentrena con scripts/dino_statefarm.py")
+        print("Aviso: modelo sin límite de distancia; reentrena con scripts/dino/dino_statefarm.py")
     preprocesado = transforms.Compose([
         transforms.Resize(guardado["tamano"], interpolation=transforms.InterpolationMode.BICUBIC),
         transforms.ToTensor(),
@@ -188,6 +199,8 @@ def main():
     if filas:
         resumen(filas, clases)
     print(f"\n{n} fotogramas a {n / (time.perf_counter() - inicio):.1f} fps. Registro: {registro.relative_to(ROOT)}")
+    if escritor:
+        print(f"Vídeo procesado: {args.guardar}")
 
 
 if __name__ == "__main__":

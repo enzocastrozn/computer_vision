@@ -1,7 +1,7 @@
 """Parte 1 (manos / actividad): DINOv2 congelado + SVM sobre State Farm.
 
-    uv run python scripts/dino_statefarm.py                 # entrena y evalúa
-    uv run python scripts/dino_statefarm.py --modelo base   # otra variante de DINOv2
+    uv run python scripts/dino/dino_statefarm.py                 # entrena y evalúa
+    uv run python scripts/dino/dino_statefarm.py --modelo base   # otra variante de DINOv2
 
 Es la versión en script de notebooks/01_dino_statefarm.ipynb (allí está explicado paso a paso).
 Mismo enfoque que la práctica 07 (07_Ejemplos_uso_DINOv2.ipynb, apartado 5): el token CLS de
@@ -45,7 +45,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from torchvision import transforms
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]  # scripts/dino/ -> raíz del proyecto
 DATOS = ROOT / "data" / "statefarm"
 RESULTADOS = ROOT / "results"
 
