@@ -1,0 +1,537 @@
+% Guion de la exposición del miniproyecto (martes 1 de diciembre de 2026).
+% Texto del guion de Pablo (28 nov 2026), pasado a LaTeX con los colores de presentacion.tex.
+% Compilar desde esta carpeta con: pdflatex guion.tex  (dos veces, por las tablas largas).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,top=2cm,bottom=2.2cm,left=2cm,right=2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{array,longtable}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Guion de la exposición: Monitor del conductor}}
+
+% ---------- Colores (los de presentacion.tex) ----------
+\definecolor{azul}{RGB}{61,120,186}
+\definecolor{celeste}{HTML}{DAE6F3}
+\definecolor{titulo}{HTML}{434343}
+\definecolor{texto}{HTML}{333333}
+\definecolor{marino}{HTML}{0B3954}
+\definecolor{gris}{HTML}{7A7A7A}
+\definecolor{lineas}{HTML}{A6A6A6}
+\definecolor{cajafondo}{HTML}{FFF2CC}
+\definecolor{cajaborde}{HTML}{BF9000}
+
+\color{texto}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2ex}
+\setlist{itemsep=0.4ex, topsep=0.6ex, leftmargin=6mm}
+\setlist[itemize]{label=\textcolor{azul}{\textendash}}
+
+% ---------- Títulos ----------
+\titleformat{\section}{\Large\bfseries\color{azul}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{3.5ex}{1.2ex}
+\titleformat{\subsection}{\large\bfseries\color{marino}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{2.5ex}{0.8ex}
+
+% ---------- Pie de página ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{gris}Guion de la exposición · Monitor del conductor}
+\fancyfoot[R]{\footnotesize\color{gris}\thepage}
+
+% ---------- Entornos propios ----------
+% Una diapositiva: número y título a la izquierda, tiempo a la derecha
+\newcommand{\diapo}[2]{%
+  \par\vspace{1.2ex}{\bfseries\color{marino}#1\hfill\color{azul}#2}\par\nopagebreak\vspace{0.3ex}}
+% Lo que se dice en voz alta
+\newtcolorbox{habla}{enhanced, breakable, colback=celeste!45, colframe=azul, boxrule=0pt,
+  leftrule=2.5pt, sharp corners, left=3mm, right=3mm, top=1.5mm, bottom=1.5mm,
+  before upper={\setlength{\parskip}{1ex}}}
+% Notas y avisos
+\newtcolorbox{nota}{enhanced, breakable, colback=cajafondo, colframe=cajaborde, boxrule=0.6pt,
+  arc=2mm, left=3mm, right=3mm, top=1.5mm, bottom=1.5mm}
+% Casilla de tarea
+\newcommand{\tarea}{\item[$\square$]}
+
+% Tablas: columnas con ajuste a la izquierda y cabecera azul
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\cabecera}{\rowcolor{azul}}
+\newcommand{\cab}[1]{\textcolor{white}{\bfseries #1}}
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{lineas}
+
+\begin{document}
+
+% =====================================================================
+% Título
+% =====================================================================
+{\Huge\bfseries\color{titulo}Guion de la exposición\par}
+\vspace{0.6ex}
+{\LARGE\color{azul}Monitor del conductor\par}
+\vspace{0.8ex}
+{\small\color{gris}28 de noviembre de 2026 · Pablo\par}
+
+\vspace{1ex}
+Exponemos el \textbf{martes 1 de diciembre}, con 18 diapositivas y la demo incluida en unos
+9 minutos. Las secciones 2 a 6 son la exposición en sí; de la 7 a la 10, preparación para las
+preguntas; la 11, lo que queda por hacer; y la 12, un glosario de términos.
+
+% =====================================================================
+\section{Lo esencial}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Cuándo:} martes 1 de diciembre, confirmado por Pedro. Los grupos salen por orden de
+        número.
+  \item \textbf{Tiempo:} 10 minutos estrictos, y Pedro puntúa el ajuste. Apuntamos a unos 9 minutos
+        con la demo: mejor quedarse algo corto que pasarse.
+  \item \textbf{Diapositivas:} 18 y sin código. Hablamos los tres.
+  \item \textbf{Qué quiere Pedro:} el problema, los datos con imágenes, el enfoque a alto nivel y lo
+        que ya funciona. En sus expectativas de las prácticas insiste en que importa más el
+        \emph{por qué} y el \emph{cómo} de cada técnica que el \emph{qué} y el \emph{cuánto}, y en que
+        «no tenéis que impresionar». La lista de técnicas por bloques la pide en la primera página
+        de la memoria, no en la exposición.
+\end{itemize}
+
+% =====================================================================
+\section{Turnos y tiempos}
+% =====================================================================
+Propuesta para decidir entre los tres: unos 3 minutos de palabra cada uno, y Pablo pone además el
+vídeo de la demo. Para equilibrar hay dos relevos más al final.
+
+\begin{longtable}{|L{1.9cm}|L{2.3cm}|L{8.3cm}|L{2.6cm}|}
+\hline
+\cabecera \cab{Quién} & \cab{Diapositivas} & \cab{Qué cuenta} & \cab{Tiempo} \\ \hline
+\textbf{Rodrigo} & 1-7 y 18 & Abre: el problema, los datos y por qué dos cámaras. Cierra con el
+  agradecimiento & 2:45 \\ \hline
+\textbf{Enzo} & 8-11 y 17 & Cómo separamos los datos, las señales para alertar, las manos, y los
+  riesgos & 2:55 \\ \hline
+\textbf{Pablo} & 12-16 & Ojos y mirada, la decisión en el tiempo, la evaluación y lo que ya
+  funciona & 2:45 + 0:30 de vídeo \\ \hline
+\rowcolor{celeste}\textbf{Total} & 18 & & \textbf{8:55} \\ \hline
+\end{longtable}
+
+\textbf{Orden de los turnos:} Rodrigo (1-7) $\to$ Enzo (8-11) $\to$ Pablo (12-16) $\to$ Enzo (17)
+$\to$ Rodrigo (18). Si vamos justos de tiempo, se acortan la 6 (las imágenes hablan solas) y la 13.
+
+% =====================================================================
+\section{Rodrigo: diapositivas 1-7 y 18 (2:45)}
+% =====================================================================
+
+\diapo{1 · Portada}{0:15}
+\begin{habla}
+Buenas tardes. Somos Enzo, Pablo y yo, Rodrigo. Nuestro proyecto es un monitor del conductor: con
+cámaras dentro del coche, detectar si quien conduce está distraído o tiene sueño, y avisarle.
+\end{habla}
+
+\diapo{2 · Índice}{0:10}
+\begin{habla}
+Os contamos el problema y los datos, después el enfoque, y por último cómo lo vamos a evaluar y lo
+que ya funciona.
+\end{habla}
+
+\diapo{3-4 · El problema}{0:40}
+\begin{habla}
+¿Por qué este problema? Según la DGT, la distracción estuvo presente en el 32\,\% de los siniestros
+mortales de 2025 en España, 444 casos: es el factor más habitual. Y en su última campaña, casi la
+mitad de las denuncias fueron por usar el móvil.
+
+Además ya es obligatorio: la UE exige que los coches nuevos avisen de la somnolencia desde 2024, y
+de la distracción desde julio de este año. Nuestro objetivo es un prototipo que lo haga con cámaras
+dentro del coche.
+\end{habla}
+
+\diapo{5 · Los datos}{0:35}
+\begin{habla}
+Trabajamos con tres datasets públicos. State Farm, de Kaggle: unas 22.400 fotos de 26 conductores
+en 10 clases, como conducción segura, móvil, bebida o radio. MRL Eye: casi 85.000 recortes de ojos
+en infrarrojo, abiertos o cerrados. Y el DMD, de Vicomtech: vídeo en un coche real con tres cámaras
+a la vez y las etiquetas de cada fotograma. Además grabaremos pruebas propias, solo nosotros.
+\end{habla}
+
+\diapo{6 · Los datos en imágenes}{0:20}
+\begin{habla}
+Así son. Arriba, una foto de cada clase de State Farm: está grabado de lado, y «móvil con la
+derecha» y «con la izquierda» son clases distintas. Abajo, ojos de MRL, abiertos y cerrados.
+\end{habla}
+
+\diapo{7 · Por qué dos cámaras}{0:40}
+\begin{habla}
+Al empezar comprobamos algo importante. Desde una cámara de lado, como la de State Farm, el
+detector de cara de MediaPipe solo la encuentra en 4 de cada 10 fotos, y justo cuando el conductor
+deja de mirar la carretera.
+
+En el DMD pasa lo mismo con su cámara lateral: 41 de 120 fotogramas. Con la frontal, 116 de 120.
+Así que hacemos como los coches reales: una cámara de frente para los ojos y la mirada, y otra de
+lado para las manos. Le paso a Enzo.
+\end{habla}
+
+\diapo{18 · Gracias}{0:05 (después de los riesgos de Enzo)}
+\begin{habla}
+Esto es todo por ahora. Gracias. ¿Preguntas?
+\end{habla}
+
+{\small\color{gris}Cifras de la diapositiva 4: nota de prensa de la DGT del 5 de octubre de 2026.}
+
+% =====================================================================
+\section{Enzo: diapositivas 8-11 y 17 (2:55)}
+% =====================================================================
+
+\diapo{8 · Cómo separamos los datos}{0:35}
+\begin{habla}
+Antes de entrenar nada, una decisión importante. Cada conductor aparece en cientos de fotos casi
+iguales. Si separamos train y test al azar, el mismo conductor cae en los dos lados y el modelo
+aprende a reconocer a la persona, no lo que hace. Por eso separamos por conductor, en State Farm y
+en el DMD, como en un coche real con un conductor nuevo. Y mediremos cuánto se infla el acierto si
+no lo hacemos.
+\end{habla}
+
+\diapo{9-10 · Señales para alertar}{0:50}
+\begin{habla}
+El sistema usa dos cámaras y tres señales. De la cámara de lado sacamos qué hace el conductor con
+las manos. De la de frente, con los puntos de la cara que da MediaPipe, sacamos si tiene los ojos
+abiertos o cerrados y hacia dónde gira la cabeza.
+
+Las tres señales llegan a una decisión en el tiempo, que es la que lanza el aviso. Así cubrimos los
+dos avisos de la UE: somnolencia con los ojos, y distracción con las manos y la mirada.
+\end{habla}
+
+\diapo{11 · Manos: qué está haciendo}{1:05}
+\begin{habla}
+Esta es la parte más de deep learning. Preprocesado: redimensionar, normalizar como ImageNet y
+augmentation suave, con recortes, giros pequeños, brillo y contraste. Sin efecto espejo:
+convertiría «móvil con la derecha» en «con la izquierda» y estropearía las etiquetas.
+
+Comparamos cuatro modelos: una CNN propia como línea base; una ResNet preentrenada, congelada frente
+a reentrenada; un Vision Transformer preentrenado, para ver qué aporta la atención; y los embeddings
+de DINOv2 con un SVM, sin reentrenar la red. Con Grad-CAM y los mapas de atención comprobaremos si
+el modelo mira de verdad las manos y el móvil, o se fija en el fondo. Pablo os cuenta la parte de la
+cara.
+\end{habla}
+
+\diapo{17 · Riesgos y plan B}{0:25 (después de la demo de Pablo)}
+\begin{habla}
+Los riesgos que quedan son de datos. El DMD es grande, unos 5\,GB por conductor: empezamos con pocos
+y con un fotograma de cada diez. Sus cámaras no empezaron a grabar a la vez, y Vicomtech da una
+herramienta para alinearlas. Las clases de State Farm y del DMD no coinciden del todo, así que
+comparamos las comunes. Y la poca luz y las gafas, que trataremos con CLAHE.
+\end{habla}
+
+% =====================================================================
+\section{Pablo: diapositivas 12-16 (2:45 + 0:30 de vídeo)}
+% =====================================================================
+
+\diapo{12 · Ojos y mirada}{1:00}
+\begin{habla}
+Para los ojos partimos de una medida geométrica muy sencilla, el EAR (Eye Aspect Ratio): el alto del
+ojo entre su ancho, con seis puntos de MediaPipe por ojo. Con el ojo abierto ronda 0,25-0,30 y cae
+casi a cero al cerrarlo. La compararemos con dos clasificadores entrenados en MRL Eye: HOG con SVM,
+que es lo clásico, y una CNN. Para poca luz o infrarrojo aplicamos CLAHE a los recortes.
+
+Para la mirada estimamos el giro de la cabeza con Perspective-n-Point (PnP): de los puntos 2D de la
+cara y un modelo 3D sale la rotación. Cuando la mano o el móvil tapan parte de la cara hay puntos
+erróneos, así que compararemos RANSAC con mínimos cuadrados.
+\end{habla}
+
+\diapo{13 · Decisión temporal}{0:30}
+\begin{habla}
+Miramos varios fotogramas seguidos para entender el contexto: un parpadeo también cierra los ojos,
+y mirar el retrovisor también gira la cabeza. Por eso los avisos dependen del tiempo: ojos cerrados
+más de un segundo, la cabeza girada más de dos, o el móvil varios fotogramas seguidos.
+\end{habla}
+
+\diapo{14-15 · Cómo lo evaluaremos}{0:45}
+\begin{habla}
+Para las manos, accuracy, F1 macro y matriz de confusión; para los ojos, el acierto por sujeto; la
+mirada, frente a la etiqueta «mira a la carretera» del DMD; y los fotogramas por segundo en un
+portátil. Compararemos la partición aleatoria con la separada por conductor, la CNN con el
+transformer y DINOv2, lo clásico con lo aprendido, y cuánto cae el acierto al pasar de State Farm al
+DMD y a nuestras grabaciones. Todo se resume en una pregunta: cuánto acierta de verdad con un
+conductor que nunca ha visto.
+\end{habla}
+
+\diapo{16 · Lo que tenemos ya}{0:30 + 0:30 de vídeo}
+\begin{habla}
+Esto ya funciona. A la izquierda, nuestra demo con la webcam: los puntos de los ojos en rojo y el
+aviso de somnolencia porque llevo más de un segundo con los ojos cerrados. Y la misma demo sobre el
+DMD, con sus dos cámaras: os enseñamos 30 segundos.
+
+{\color{gris}\itshape (Vídeo del DMD, ver la sección 6.)}
+
+Con esto ya tenemos un primer número: sobre un conductor del DMD, nuestra «mirada fuera» coincide
+con su etiqueta en el 92\,\% de los fotogramas, pero solo detecta el 65\,\% de las veces que no mira
+la carretera. El umbral de giro pesa mucho, y lo ajustaremos con unos conductores y lo mediremos con
+otros. Le paso a Enzo.
+\end{habla}
+
+% =====================================================================
+\section{La demo: qué se enseña y cuándo}
+% =====================================================================
+Todo va en la diapositiva 16. La captura de la webcam ya está en la diapositiva y el único vídeo
+que se pone es el del DMD.
+
+\begin{enumerate}[label=\textcolor{azul}{\arabic*.}]
+  \item \textbf{Captura de la webcam} (en la diapositiva): se señala mientras se explica: puntos de
+        los ojos en rojo, EAR muy bajo y el aviso de somnolencia.
+  \item \textbf{Vídeo del DMD, 30\,s} (\texttt{demo\_dmd\_s2\_escribe\_h264.mp4}): justo después de
+        la captura.
+        \begin{itemize}
+          \item Antes de empezar la exposición, déjalo abierto en el reproductor de Windows, a
+                pantalla completa y en pausa.
+          \item En la 16: Alt+Tab, reproducir, y volver a la presentación al acabar. Sin sonido.
+          \item Mientras se ve: arriba a la izquierda, las manos; abajo a la izquierda, la cara con
+                los puntos de los ojos; abajo a la derecha, el cuerpo de lado. En el panel negro, en
+                azul lo que dice el DMD y en blanco lo que dice nuestro sistema.
+        \end{itemize}
+  \item \textbf{Vídeo de la webcam (45\,s) y demo en directo:} solo si Pedro pregunta. Ten la
+        terminal abierta en el repositorio con \texttt{uv run python scripts/demo\_webcam.py}
+        escrito.
+\end{enumerate}
+
+\begin{nota}
+\begin{itemize}[leftmargin=4mm]
+  \item Si algo falla, no se depura delante de nadie: se sigue con la diapositiva, que ya tiene la
+        captura y el número.
+  \item El vídeo del DMD se enseña en clase, pero no se publica (licencia CC BY-NC-ND).
+\end{itemize}
+\end{nota}
+
+% =====================================================================
+\section{Cómo funciona la demo (para las preguntas)}
+% =====================================================================
+\textbf{La idea en una frase:} un modelo preentrenado nos da los puntos de la cara, y encima ponemos
+medidas geométricas sencillas y reglas en el tiempo.
+
+\begin{enumerate}[label=\textcolor{azul}{\arabic*.}]
+  \item \textbf{Encontrar la cara y sus puntos.} Usamos MediaPipe Face Landmarker, de Google, ya
+        entrenado. Según su documentación, un detector de caras (BlazeFace, una CNN ligera) da la
+        caja de la cara, y otra red predice 478 puntos 3D sobre ella: contorno, cejas, párpados,
+        labios e iris. Es la misma idea que la estimación de pose que vimos en clase: una red que
+        hace regresión de puntos clave. En vídeo sigue la cara del fotograma anterior en vez de
+        buscarla cada vez, y por eso va en tiempo real en la CPU.
+  \item \textbf{¿Ojo abierto o cerrado? El EAR.} Con seis puntos por ojo (las dos comisuras y dos
+        puntos en cada párpado) calculamos el alto del ojo entre su ancho:
+        \[
+          \mathrm{EAR} = \frac{\lVert p_2 - p_6\rVert + \lVert p_3 - p_5\rVert}{2\,\lVert p_1 - p_4\rVert}
+        \]
+        Abierto ronda 0,25-0,30 y cerrado baja a 0,05 o menos. Usamos la media de los dos ojos y un
+        umbral de 0,20, que se puede mover con el deslizador. La medida es de Soukupová y Čech
+        (2016).
+  \item \textbf{¿Somnolencia? Una regla en el tiempo.} Un parpadeo dura unas décimas de segundo. Si
+        el EAR sigue por debajo del umbral más de 1\,s, salta el aviso. Más adelante añadiremos el
+        PERCLOS: el porcentaje de tiempo con los ojos cerrados en una ventana de unos 30\,s.
+  \item \textbf{¿Hacia dónde mira? El giro de la cabeza.} MediaPipe también devuelve una matriz
+        4×4 que coloca una cara 3D de referencia sobre los puntos detectados: la pose de la cabeza
+        respecto a la cámara (rotación y traslación), como la pose de cámara que vimos en geometría.
+        De la rotación sacamos dos ángulos, el giro lateral y el cabeceo, y les restamos los de la
+        postura «mirando a la carretera», que se fija con la tecla \texttt{c}. Si alguno pasa de 30°
+        (20° en la demo del DMD) durante más de 2\,s, aviso de distracción.
+  \item \textbf{La demo sobre el DMD.} Lee el vídeo mosaico, que trae las tres cámaras
+        sincronizadas, recorta la cámara de la cara y hace lo mismo. Para cada fotograma lee del
+        archivo de anotaciones del DMD qué hace el conductor y si mira la carretera. La postura de
+        referencia es la mediana de los primeros 60 fotogramas en que el DMD dice que mira la
+        carretera. Después compara fotograma a fotograma: con 20°, coincide en el 92,5\,\% y detecta
+        el 65\,\% de las veces que no mira.
+\end{enumerate}
+
+\subsection{Qué es nuestro y qué no}
+\begin{itemize}
+  \item \textbf{Viene hecho de MediaPipe:} el detector de caras, los puntos y la matriz de pose.
+  \item \textbf{Es nuestro:} el EAR, los umbrales, las reglas en el tiempo, la postura de
+        referencia, la comparación con las etiquetas del DMD y el análisis del umbral (con 30° solo
+        detecta el 34\,\%; con 15°, el 81\,\%).
+  \item \textbf{Lo siguiente:} nuestro propio PnP con RANSAC en lugar de la matriz de MediaPipe, y el
+        clasificador del ojo con HOG+SVM frente a una CNN.
+\end{itemize}
+
+% =====================================================================
+\section{Por qué cada técnica}
+% =====================================================================
+Es la justificación para responder «¿por qué usáis esto?». La misma tabla servirá para la primera
+página de la memoria, donde Pedro pide la lista de técnicas por bloques (BT1-BT7).
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|L{4.0cm}|L{2.5cm}|L{7.0cm}|L{2.2cm}|}
+\hline
+\cabecera \cab{Técnica} & \cab{Dónde} & \cab{Por qué} & \cab{Bloque} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cab{Técnica} & \cab{Dónde} & \cab{Por qué} & \cab{Bloque} \\ \hline
+\endhead
+Dos cámaras y el DMD & Todo el sistema & De lado no se ve la cara (4 de 10 en State Farm; 41 de 120
+  en el DMD); de frente, sí (116 de 120) & Diseño \\ \hline
+Separar por conductor & Datos & Si no, el modelo reconoce a la persona y el acierto sale inflado
+  (data leakage) & BT1a \\ \hline
+Gráficas, matriz de confusión y demo con deslizador & Resultados y demo & Ver qué clases se
+  confunden (izquierda y derecha) y el efecto de un umbral en directo & BT1b, BT1c \\ \hline
+CNN propia & Manos & Línea base para saber cuánto aporta lo preentrenado & BT5a \\ \hline
+ResNet preentrenada, congelada frente a reentrenada & Manos & Pocos conductores: aprovechar lo
+  aprendido en ImageNet y ver si compensa reentrenar & BT5b \\ \hline
+Augmentation sin efecto espejo & Manos & Más variedad de luz y encuadre; el efecto espejo cambiaría
+  izquierda por derecha & BT5c \\ \hline
+Accuracy, F1 macro y matriz de confusión & Manos & 10 clases: el F1 macro no se deja engañar por las
+  clases mayoritarias & BT5d \\ \hline
+ViT preentrenado & Manos & La atención mira toda la imagen desde la primera capa (manos, móvil y
+  cara están lejos) & BT6a \\ \hline
+DINOv2 + SVM & Manos & ¿Basta un clasificador ligero sobre embeddings sin reentrenar? Es mucho más
+  barato & BT6b \\ \hline
+Grad-CAM y mapas de atención & Manos & Comprobar que el modelo mira las manos y el móvil, no el
+  fondo & BT5h \\ \hline
+Puntos de la cara con MediaPipe & Ojos y mirada & Modelo preentrenado de puntos clave que va en
+  tiempo real en la CPU & BT6f \\ \hline
+HOG + SVM frente a CNN & Ojos & Comparar lo clásico con lo aprendido en un problema pequeño
+  (abierto o cerrado) & BT4c, BT5e \\ \hline
+CLAHE & Ojos & Poca luz e infrarrojo: subir el contraste local antes de clasificar & BT3a, BT3c \\ \hline
+PnP con RANSAC frente a mínimos cuadrados & Mirada & Cuando la mano tapa la cara hay puntos
+  erróneos; RANSAC los descarta & BT2d, BT7a, BT7c \\ \hline
+Umbrales y su sensibilidad & Decisión & El umbral de giro cambia mucho el resultado (34\,\%, 65\,\% y
+  81\,\% con 30°, 20° y 15°) & BT7d \\ \hline
+Varios modelos juntos & Decisión & MediaPipe, el clasificador de las manos y las reglas en el tiempo
+  forman un solo sistema & BT6h \\ \hline
+\end{longtable}
+}
+
+% =====================================================================
+\section{Preguntas probables}
+% =====================================================================
+Responde quien lleva esa parte, en dos o tres frases. Si no sabemos algo, se dice y se apunta para
+la memoria.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|L{4.3cm}|L{9.9cm}|L{1.7cm}|}
+\hline
+\cabecera \cab{Pregunta} & \cab{Respuesta corta} & \cab{Quién} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cab{Pregunta} & \cab{Respuesta corta} & \cab{Quién} \\ \hline
+\endhead
+¿Cómo detectáis los ojos y la somnolencia? & MediaPipe da los puntos de la cara; con seis por ojo
+  calculamos el EAR, y si sigue por debajo del umbral más de un segundo, aviso. Detalle en la
+  sección 7. & Pablo \\ \hline
+¿Qué parte es vuestra y cuál de MediaPipe? & MediaPipe da los puntos y la pose de la cabeza. Nuestro
+  es el EAR, los umbrales, las reglas en el tiempo y la comparación con el DMD; y vendrán el PnP con
+  RANSAC y el clasificador del ojo. & Pablo \\ \hline
+¿Por qué 20° y no 30°? & Con 30° solo detectábamos el 34\,\% de las veces que no mira; con 20°, el
+  65\,\%. Está elegido con los mismos datos: lo fijaremos con unos conductores y lo mediremos con
+  otros. & Pablo \\ \hline
+¿Por qué dos cámaras y no una? & De lado MediaPipe solo ve la cara cuando el conductor no mira la
+  carretera; de frente, casi siempre. Los coches reales también llevan una cámara mirando al
+  conductor. & Rodrigo \\ \hline
+¿Por qué State Farm si tenéis el DMD? & State Farm tiene más conductores en fotos etiquetadas; el DMD
+  es vídeo con las dos cámaras. Entrenar en uno y probar en el otro mide si el modelo generaliza.
+  & Rodrigo \\ \hline
+¿Por qué no usáis el test oficial de Kaggle? & No tiene etiquetas: solo servía para puntuar en la
+  competición. & Rodrigo \\ \hline
+¿Cómo evaluaréis los avisos, no solo los fotogramas? & Con las etiquetas por fotograma del DMD y con
+  grabaciones propias en las que sabemos cuándo cerramos los ojos o cogemos el móvil: avisos
+  acertados y falsas alarmas. & Pablo \\ \hline
+¿Para qué el EAR si va a haber una CNN? & Es la comparación de lo clásico con lo aprendido. El EAR
+  es barato y explicable, pero depende de la persona y del giro. & Pablo \\ \hline
+¿Y con gafas de sol o de noche? & Con gafas de sol no se ven los ojos y el EAR falla; para poca luz,
+  CLAHE. Lo documentaremos como límite. & Pablo \\ \hline
+¿Va en tiempo real? & MediaPipe sí, en CPU. Mediremos los fotogramas por segundo de cada modelo de
+  las manos; el ViT será el más lento. & Enzo \\ \hline
+¿Por qué no detectar el móvil con YOLO? & Serviría para el móvil, pero «bebe», «maneja la radio» o
+  «habla con el copiloto» no son objetos. Lo citaremos como alternativa. & Enzo \\ \hline
+¿Qué aporta DINOv2 con un SVM? & Embeddings sin reentrenar la red: si un clasificador ligero acierta
+  casi como el fine-tuning, sale mucho más barato. & Enzo \\ \hline
+¿Y la licencia y la privacidad? & El DMD es de uso académico: no lo redistribuimos ni publicamos
+  fotogramas. En nuestras grabaciones solo salimos nosotros. & Rodrigo \\ \hline
+\end{longtable}
+}
+
+% =====================================================================
+\section{Preguntas para otros grupos}
+% =====================================================================
+Preguntar a otros grupos cuenta para la participación. El lunes 30 también hay exposiciones: que
+cada uno haga al menos una pregunta cada día.
+
+\begin{itemize}
+  \item ¿Cómo habéis separado train y test? ¿Puede salir la misma persona, escena o vídeo en los dos
+        lados?
+  \item ¿Contra qué línea base comparáis el modelo?
+  \item ¿Cuánto tarda por imagen y en qué hardware?
+  \item ¿Lo habéis probado con imágenes vuestras, fuera del dataset?
+  \item ¿Por qué ese modelo y no uno más sencillo?
+  \item ¿Qué parte es vuestra y cuál viene hecha de la librería?
+\end{itemize}
+
+% =====================================================================
+\section{Antes del martes}
+% =====================================================================
+\begin{itemize}[label={}, leftmargin=7mm]
+  \tarea Decidir los turnos (sección 2).
+  \tarea Compilar las diapositivas finales: 18, sin «Tópicos de la asignatura» ni «Reparto y
+         calendario».
+  \tarea Dos ensayos completos con cronómetro, por Zoom y compartiendo pantalla. Objetivo: unos
+         9 minutos.
+  \tarea Probar el vídeo del DMD compartiendo pantalla (sección 6).
+  \tarea Leer en voz alta las secciones 7 y 8.
+  \tarea Repartirse las preguntas probables (sección 9).
+  \tarea Llevar una pregunta para otro grupo cada día.
+\end{itemize}
+
+% =====================================================================
+\section{Glosario}
+% =====================================================================
+Los términos que salen en las diapositivas y en las respuestas, en una frase cada uno.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|L{2.6cm}|L{5.8cm}|L{4.1cm}|L{3.3cm}|}
+\hline
+\cabecera \cab{Término} & \cab{Qué es} & \cab{En nuestro proyecto} & \cab{¿Visto en clase?} \\ \hline
+\endfirsthead
+\hline
+\cabecera \cab{Término} & \cab{Qué es} & \cab{En nuestro proyecto} & \cab{¿Visto en clase?} \\ \hline
+\endhead
+\textbf{MediaPipe} & Biblioteca gratuita de Google con modelos de visión ya entrenados (cara,
+  manos, cuerpo, objetos…), pensada para ir en tiempo real en un portátil, un móvil o el navegador.
+  & Usamos su Face Landmarker: detecta la cara, da 478 puntos 3D y la pose de la cabeza.
+  & Sí: demos en el Tema 1 y en la estimación de pose (Tema 5) \\ \hline
+\textbf{EAR} (eye aspect ratio) & Alto del ojo entre su ancho, medido con seis puntos del contorno
+  del ojo. Abierto ronda 0,25-0,30; cerrado, casi 0. & Decide si el ojo está cerrado, con un umbral
+  de 0,20. & No: viene de un artículo (Soukupová y Čech, 2016); se apoya en los puntos clave que sí
+  vimos \\ \hline
+\textbf{PERCLOS} & Porcentaje del tiempo con los ojos cerrados en una ventana de unos 30\,s. Medida
+  clásica de somnolencia. & Aviso de somnolencia (pendiente de implementar). & No \\ \hline
+\textbf{PnP} (Perspective-n-Point) & Calcular la rotación y la posición de un objeto 3D conocido a
+  partir de dónde salen $n$ de sus puntos en la imagen y de los parámetros de la cámara. & La «cara
+  media 3D» hace de objeto conocido: sale el giro de la cabeza. & Sí, de pasada: la pose de cámara
+  con un marcador, al final del Tema 2 \\ \hline
+\textbf{RANSAC} & Ajustar un modelo cuando parte de los datos son erróneos: coge al azar los puntos
+  mínimos, ajusta, cuenta cuántos encajan y se queda con el mejor intento. & Ignorar los puntos de la
+  cara que tapa la mano al calcular el giro. & Sí: verificación geométrica con SIFT (Tema 4); se
+  verá a fondo en el apéndice \\ \hline
+\textbf{Mínimos cuadrados} & Ajustar usando todos los puntos por igual; un punto malo lo desvía.
+  & La comparación frente a RANSAC. & Sí (Temas 2 y 4) \\ \hline
+\textbf{HOG} (histograma de gradientes orientados) & Descriptor clásico: divide la imagen en celdas y
+  en cada una cuenta hacia dónde van los bordes. Describe la forma. & Con un SVM, clasificador
+  clásico del ojo abierto o cerrado. & Sí: cierre del Tema 4 \\ \hline
+\textbf{CLAHE} & Ecualización de histograma por zonas pequeñas y con límite de contraste: sube el
+  contraste local sin disparar el ruido. & Recortes del ojo con poca luz o en infrarrojo.
+  & Sí: Tema 3 \\ \hline
+\textbf{Grad-CAM} & Mapa de calor de las zonas de la imagen que más han pesado en la decisión de una
+  CNN. & Comprobar que el modelo de las manos mira las manos y el móvil. & No directamente; sí los
+  mapas de atención de los transformers (Tema 6) \\ \hline
+\textbf{F1 macro} & Media del F1 de cada clase sin ponderar: todas las clases cuentan igual.
+  & Métrica principal de las 10 clases de las manos. & Sí: en Machine Learning \\ \hline
+\textbf{DINOv2} & Modelo fundacional de Meta: un transformer entrenado sin etiquetas que convierte una
+  imagen en un vector útil para casi cualquier tarea. & Sus vectores más un SVM, sin reentrenar la
+  red. & Sí: Temas 4 y 6 \\ \hline
+\end{longtable}
+}
+
+\end{document}
