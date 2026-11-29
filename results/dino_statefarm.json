@@ -1,0 +1,27 @@
+{
+  "modelo": "dinov2_vits14 (token CLS) + StandardScaler + SVC rbf",
+  "dispositivo": "cpu",
+  "semilla": 42,
+  "conductores_test": [
+    "p024",
+    "p049",
+    "p061",
+    "p064"
+  ],
+  "por_conductor": {
+    "C": 10,
+    "f1_macro_val": 0.7299,
+    "accuracy": 0.6746,
+    "f1_macro": 0.6743
+  },
+  "distancia_soportes": {
+    "mediana_test": 16.31,
+    "limite_p99_val": 23.28
+  },
+  "aleatoria": {
+    "C": 10,
+    "accuracy": 0.9977,
+    "f1_macro": 0.9976
+  },
+  "segundos_extraccion": 0
+}

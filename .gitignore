@@ -230,6 +230,8 @@ data/*
 *.avi
 *.mov
 kaggle.json
+# Registros de demo_actividad.py: solo se sube la primera prueba (añadida a mano con git add -f)
+results/pruebas/*
 
 # LaTeX (auxiliares de la presentación)
 *.aux

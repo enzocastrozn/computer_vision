@@ -56,7 +56,28 @@ Demo con la webcam (c = calibrar mirando a la carretera, q = salir):
     python scripts/demo_webcam.py
     python scripts/demo_webcam.py --video clip.mp4 --guardar results/demo.mp4
 
+Parte 1 (manos / actividad): entrenar con notebooks/01_dino_statefarm.ipynb (guarda el modelo en
+data/models/) y probarlo con la webcam puesta a la DERECHA del conductor, como en State Farm:
+
+    python scripts/demo_actividad.py
+    python scripts/demo_actividad.py --video clip.mp4
+
 Imágenes de los datasets (en results/figuras/, que sí está en el repositorio):
 
     python scripts/figuras_dataset.py statefarm
     python scripts/figuras_dataset.py mrl
+
+
+4. WEBCAM EN WSL
+----------------
+WSL2 no ve la webcam de Windows. Se le pasa por USB con usbipd-win (mientras está en WSL,
+Windows no puede usarla):
+
+    a) En Windows, una vez:            winget install --exact dorssel.usbipd-win
+    b) PowerShell como administrador:  usbipd list                      (anotar el BUSID de la cámara)
+                                       usbipd bind --busid <BUSID>      (solo la primera vez)
+                                       usbipd attach --wsl --busid <BUSID>
+    c) En WSL:                         sudo modprobe uvcvideo
+                                       ls /dev/video*                   (debe aparecer /dev/video0)
+                                       sudo usermod -aG video $USER     (una vez; reabrir WSL)
+    d) Para devolverla a Windows:      usbipd detach --busid <BUSID>
