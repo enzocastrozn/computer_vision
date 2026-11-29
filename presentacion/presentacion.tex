@@ -353,25 +353,26 @@ $\mathrm{EAR} = \dfrac{\lVert p_2-p_6\rVert + \lVert p_3-p_5\rVert}{2\,\lVert p_
 \end{caja}
 \vspace{1.5mm}
 \begin{itemize}\setlength{\itemsep}{1mm}\small
-  \item Geométrico (EAR) frente a \textbf{HOG + SVM} y una \textbf{CNN} sobre MRL Eye.
-  \item Recortes: escala de grises y \textbf{CLAHE} para poca luz e infrarrojo.
+  \item Tres formas de decidirlo, que compararemos: el \textbf{EAR} (regla geométrica), \textbf{HOG + SVM}
+        y una \textbf{CNN} (estas dos, entrenadas con los recortes de MRL Eye).
+  \item Con poca luz: recorte en gris y \textbf{CLAHE}.
 \end{itemize}
 \column{0.48\textwidth}
 \textbf{Mirada: ¿hacia dónde gira la cabeza?}
 \vspace{1.5mm}
 \begin{itemize}\setlength{\itemsep}{1.4mm}\small
-  \item \textbf{PnP}: de los puntos 2D de la cara y un modelo 3D de cara a la rotación de la cabeza.
-  \item \textbf{RANSAC} frente a mínimos cuadrados: cuando la mano o el móvil tapan parte de la
-        cara, hay puntos erróneos.
-  \item Pose «mirando a la carretera» como referencia: rotación relativa y ángulos de Euler, como en
-        la entrega del Tema 2. Da igual dónde esté la cámara.
+  \item \textbf{PnP}: de los puntos de la cara en la imagen y una cara 3D de referencia sale el giro de
+        la cabeza.
+  \item Resuelto con \textbf{mínimos cuadrados} frente a con \textbf{RANSAC}: si la mano o el móvil tapan
+        parte de la cara hay puntos erróneos, y RANSAC los descarta.
+  \item Giro medido respecto a la postura «mirando a la carretera»: da igual dónde esté la cámara.
 \end{itemize}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Decisión temporal}
+\begin{frame}{Alertas a lo largo del tiempo}
 \vspace{1mm}
-Miramos varios fotogramas seguidos para entender el contexto: un parpadeo también cierra los ojos, y
+Una alerta solo salta si el gesto se mantiene o se repite: un parpadeo también cierra los ojos, y
 mirar el retrovisor también gira la cabeza.
 
 \vspace{3mm}
@@ -411,8 +412,8 @@ mirar el retrovisor también gira la cabeza.
 \textbf{Comparaciones}
 \vspace{1.5mm}
 \begin{itemize}\setlength{\itemsep}{1.4mm}
-  \item Mismo modelo: partición \textbf{aleatoria} frente a \textbf{por conductor}.
-  \item CNN frente a ViT y DINOv2/v3; clásico frente a aprendido.
+  \item Datos separados \textbf{al azar} frente a \textbf{por conductor}.
+  \item Manos: CNN frente a ViT y DINOv2/v3. Ojos: EAR y HOG + SVM (clásicos) frente a CNN.
   \item Cuánto cae el acierto al pasar de State Farm \textbf{al DMD} (otro coche, otros
         conductores) y a \textbf{nuestras grabaciones}.
 \end{itemize}
@@ -427,20 +428,22 @@ mirar el retrovisor también gira la cabeza.
 \begin{frame}{Lo que tenemos ya}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
-\column{0.52\textwidth}
+\column{0.44\textwidth}
 \centering
 \figura{demo.png}{\linewidth}{38mm}{Captura de la demo\\[1mm](pendiente)}
-\column{0.44\textwidth}
+\column{0.53\textwidth}
 \begin{caja}{Demo inicial}
-\begin{itemize}\setlength{\itemsep}{0.6mm}
-  \item Con la webcam y sobre el DMD (dos cámaras).
+\small
+\begin{itemize}\setlength{\itemsep}{0.4mm}
+  \item Webcam y DMD (dos cámaras).
   \item Ojos cerrados más de 1~s: aviso.
-  \item Mirada fuera más de 2~s: aviso (giro de MediaPipe, por ahora).
+  \item Mirada fuera más de 2~s: aviso (giro de MediaPipe).
+  \item Por corregir: mirar el móvil hacia abajo da falso aviso de somnolencia.
 \end{itemize}
 \end{caja}
 \end{columns}
 
-\vspace{3mm}
+\vspace{2mm}
 \begin{clave}
 \color{marino}\textbf{Primer número} (DMD, un conductor): nuestra «mirada fuera» coincide con su
 etiqueta en el \textbf{92\,\%} de los fotogramas, pero solo detecta el \textbf{65\,\%} de las veces que
